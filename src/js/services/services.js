@@ -2,7 +2,7 @@
 export const services = [
   {
     id: 1,
-    name: 'Corte clásico',
+    name: 'CCC!',
     description: 'Un corte tradicional adaptado a tu estilo.',
     price: 150,
     duration: 30
@@ -27,5 +27,12 @@ export const services = [
     description: 'Perfilado y definición de barba.',
     price: 100,
     duration: 20
+  },
+  {
+    id: 5,
+    name: 'Servicio Chupas',
+    description: 'Puto el que lo lea',
+    price: 289,
+    duration: 15
   }
 ];

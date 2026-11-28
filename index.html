@@ -13,7 +13,7 @@
 
   <link rel="icon" href="data:," />
 
-  <body>
+  
 
 <body>
   <header class="navbar">
@@ -69,6 +69,137 @@
       <div id="barbers-container" class="barbers-grid">
         <!-- Los barberos se renderizarán con JavaScript -->
       </div>
+    </section>
+
+    <section class="admin-services section" id="admin-servicios">
+      
+<div class="section-heading">
+  <span class="eyebrow">ADMINISTRACIÓN</span>
+  <h2>Gestión de servicios</h2>
+  <p>Registra nuevos servicios para tu barbería.</p>
+</div>
+
+<div class="booking-container">
+  <form id="service-form">
+
+    <div class="form-group">
+      <label for="serviceName">Nombre del servicio</label>
+      <input
+        type="text"
+        id="serviceName"
+        placeholder="Ej. Corte premium"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="serviceDescription">Descripción</label>
+      <textarea
+        id="serviceDescription"
+        placeholder="Describe el servicio..."
+        required
+      ></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="servicePrice">Precio (MXN)</label>
+        <input
+          type="number"
+          id="servicePrice"
+          min="1"
+          step="0.01"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="serviceDuration">Duración (minutos)</label>
+        <input
+          type="number"
+          id="serviceDuration"
+          min="1"
+          step="1"
+          required
+        />
+      </div>
+    </div>
+
+    <div id="service-message" role="status" aria-live="polite"></div>
+
+    <button type="submit" class="btn btn-primary booking-button">
+      Registrar servicio
+    </button>
+
+  </form>
+
+
+<!-- Formulario para editar servicios -->
+<div class="booking-container">
+
+  <form id="edit-service-form" hidden>
+
+    <h3>Editar servicio</h3>
+
+    <input type="hidden" id="editServiceId" />
+
+    <div class="form-group">
+      <label for="editServiceName">Nombre del servicio</label>
+      <input
+        type="text"
+        id="editServiceName"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="editServiceDescription">Descripción</label>
+      <textarea
+        id="editServiceDescription"
+        required
+      ></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="editServicePrice">Precio (MXN)</label>
+        <input
+          type="number"
+          id="editServicePrice"
+          min="1"
+          step="0.01"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="editServiceDuration">Duración (minutos)</label>
+        <input
+          type="number"
+          id="editServiceDuration"
+          min="1"
+          step="1"
+          required
+        />
+      </div>
+    </div>
+
+    <div id="edit-service-message" role="status"></div>
+
+    <button type="submit" class="btn btn-primary">
+      Guardar cambios
+    </button>
+
+    <button type="button" id="cancel-edit-service">
+      Cancelar
+    </button>
+
+  </form>
+
+</div>
+
+</div>
+
     </section>
 
 
@@ -151,6 +282,83 @@
   </div>
 
 </section>
+
+
+<section id="edit-appointment-section" class="admin-section" hidden>
+  <h2>Editar reservación</h2>
+
+  <form id="edit-appointment-form">
+
+    <input type="hidden" id="editAppointmentId">
+
+    <div class="form-group">
+      <label for="editClientName">Nombre del cliente</label>
+      <input
+        type="text"
+        id="editClientName"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="editClientPhone">Teléfono</label>
+      <input
+        type="tel"
+        id="editClientPhone"
+        required
+        maxlength="10"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="editAppointmentServiceId">Servicio</label>
+      <select id="editAppointmentServiceId" required></select>
+    </div>
+
+    <div class="form-group">
+      <label for="editBarberId">Barbero</label>
+      <select id="editBarberId" required></select>
+    </div>
+
+    <div class="form-group">
+      <label for="editAppointmentDate">Fecha</label>
+      <input
+        type="date"
+        id="editAppointmentDate"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="editAppointmentTime">Hora</label>
+      <input
+        type="time"
+        id="editAppointmentTime"
+        required
+      >
+    </div>
+
+    <p id="edit-appointment-message"></p>
+
+    <button type="submit" class="btn btn-primary">
+      Guardar cambios
+    </button>
+
+    <button
+      type="button"
+      id="cancel-edit-appointment"
+      class="btn btn-danger"
+    >
+      Cancelar edición
+    </button>
+
+  </form>
+</section>
+
+
+
+
+
 <section class="appointments section">
 
   <div class="section-heading">
@@ -159,20 +367,67 @@
     <p>Total de citas: <strong id="appointments-count">0</strong></p>
   </div>
 
-  <div id="appointments-container" class="appointments-grid">
-    <!-- Las reservaciones aparecerán aquí -->
+  <!-- Búsqueda de reservaciones -->
+
+<div class="appointments-toolbar">
+
+  <div class="form-group">
+    <label for="appointment-search">Buscar reservación</label>
+    <input
+      type="search"
+      id="appointment-search"
+      placeholder="Buscar por nombre o teléfono..."
+      autocomplete="off"
+    />
   </div>
 
+  <div class="form-row">
+
+    <div class="form-group">
+      <label for="appointment-status-filter">Estado</label>
+      <select id="appointment-status-filter">
+        <option value="all">Todas</option>
+        <option value="confirmed">Confirmadas</option>
+        <option value="cancelled">Canceladas</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="appointment-barber-filter">Barbero</label>
+      <select id="appointment-barber-filter">
+        <option value="all">Todos los barberos</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="form-group">
+    <label for="appointment-date-filter">Fecha</label>
+    <input type="date" id="appointment-date-filter" />
+  </div>
+
+  <button
+    type="button"
+    id="clear-appointment-filters"
+    class="btn btn-danger"
+  >
+    Limpiar filtros
+  </button>
+
+  <div id="appointments-container" class="appointments-grid">
+  <!-- Las reservaciones aparecerán aquí -->
+  </div>
+
+</div>
+
+
 </section>
+  
 
   </main>
 
-  <footer class="footer" id="footer">
-    <p>BarberAgend · Reservaciones sencillas, estilo impecable.</p>
+  <footer class="footer">
+    <p>&copy; 2024 BarberAgend. Todos los derechos reservados.</p>
   </footer>
 
   <script type="module" src="/src/main.js"></script>
-</body>
-
-  </body>
-</html>

@@ -29,19 +29,49 @@
   font-size: 14px;
 }
 
+
 /* BUTTONS */
 
 .btn {
   display: inline-block;
   padding: 13px 24px;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font-weight: 600;
   font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn-primary {
   background: var(--color-primary);
   color: white;
+}
+
+.btn-primary:hover {
+  background: #383838;
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 /* HERO */
@@ -78,6 +108,17 @@
   margin-bottom: 28px;
   max-width: 480px;
 }
+
+.hero .btn-primary {
+  background: var(--color-secondary);
+  color: #ffffff;
+}
+
+.hero .btn-primary:hover {
+  background: #92754f;
+}
+
+
 
 /* SECTIONS */
 
@@ -256,21 +297,49 @@
   gap: 18px;
 }
 
+
 .booking-button {
   width: 100%;
   border: none;
+  background: var(--color-primary);
+  color: white;
 }
+
+.booking-button:hover:not(:disabled) {
+  background: #383838;
+  transform: translateY(-2px);
+}
+
+.booking-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+
+/* FORM FEEDBACK */
 
 #form-message {
   font-size: 14px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+#form-message:empty {
+  display: none;
 }
 
 #form-message.error {
+  padding: 12px 16px;
   color: var(--color-danger);
+  background: #fde8e7;
+  border: 1px solid #f5c6c4;
 }
 
 #form-message.success {
+  padding: 12px 16px;
   color: var(--color-success);
+  background: #e6f4ec;
+  border: 1px solid #b9dfc9;
 }
 
 /* APPOINTMENTS */
@@ -311,10 +380,18 @@
   margin-top: 12px;
   padding: 6px 12px;
   border-radius: 20px;
-  background: #e6f4ec;
-  color: #27845b;
   font-size: 12px;
   font-weight: 600;
+}
+
+.appointment-status.confirmed {
+  background: #e6f4ec;
+  color: #27845b;
+}
+
+.appointment-status.cancelled {
+  background: #fde8e7;
+  color: #c0392b;
 }
 
 
